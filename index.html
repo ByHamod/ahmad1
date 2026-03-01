@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ha2moD in ur system</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Orbitron', sans-serif;
+    background:#000;
+    overflow:hidden;
+}
+
+/* فيديو خلفية */
+video{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+}
+
+/* نصوص */
+.hack-text{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0.4);
+    font-size:2rem;
+    font-weight:900;
+    white-space:nowrap;
+    opacity:0;
+    z-index:2;
+
+    /* نص رينبو حقيقي */
+    background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, violet, red);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 30px rgba(255,255,255,0.7);
+    animation: rainbowAnim 2s linear infinite;
+}
+
+@keyframes rainbowAnim{
+    0%{background-position:0% 0%}
+    50%{background-position:100% 0%}
+    100%{background-position:0% 0%}
+}
+</style>
+</head>
+
+<body>
+
+<!-- فيديو خلفية -->
+<video autoplay loop muted playsinline>
+    <source src="https://cdn.discordapp.com/attachments/1415176789478608976/1454078603795894324/error_.mp4?ex=69a4d07a&is=69a37efa&hm=83851baa0bb5ebf1cc19ae5ba6234a076673a113d875c70dc4f7db80cc3876ed&" type="video/mp4">
+</video>
+
+<!-- صوت تلقائي -->
+<audio id="music" autoplay loop>
+    <source src="https://cdn.discordapp.com/attachments/1415176789478608976/1454077281654804500/error_.mp3?ex=69a4cf3f&is=69a37dbf&hm=2df09e4b2531ef85d90dfd83f2c118d8852ecb438656ed11737618bbe64f6ed0&" type="audio/mpeg">
+</audio>
+
+<!-- النص -->
+<div class="hack-text" id="txt">shhh ,</div>
+
+<script>
+const txt = document.getElementById("txt");
+const music = document.getElementById("music");
+
+// تشغيل الصوت تلقائي
+music.volume = 0.7;
+music.play().catch(()=>{});
+
+// النص الأول يظهر بعد 7 ثواني
+setTimeout(()=>{
+    txt.style.opacity = "1";
+    txt.style.transition = "transform 0.8s ease";
+    txt.style.transform = "translate(-50%,-50%) scale(1.3)";
+
+    setTimeout(()=>{
+        txt.style.transform = "translate(-50%,-50%) scale(1)";
+    },1000);
+
+    // بعد 3 ثواني يختفي النص الأول
+    setTimeout(()=>{
+        txt.style.opacity = "0";
+
+        // بعد نصف ثانية يظهر النص الثاني
+        setTimeout(()=>{
+            txt.textContent = "i think u have been hack2ed by HamoD";
+            txt.style.opacity = "1";
+            txt.style.transform = "translate(-50%,-50%) scale(1)";
+            
+            setTimeout(()=>{
+                txt.style.transform = "translate(-50%,-50%) scale(1)";
+            },900);
+
+            // حركة عشوائية للنص الثاني
+            setInterval(()=>{
+                const offsetX = (Math.random() * 60) - 30;
+                const offsetY = (Math.random() * 60) - 30;
+                txt.style.transition = "transform 0.15s linear";
+                txt.style.transform = `translate(calc(-50% + ${offsetX}px), calc(-50% + ${offsetY}px)) scale(1)`;
+            },100);
+
+        },500);
+
+    },3000);
+
+},7000);
+</script>
+
+</body>
+</html>
